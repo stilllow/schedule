@@ -1,0 +1,70 @@
+/* Слой исправлений 7.1: Safari/iOS, конфликты правил, мелкие улучшения.
+   Подключается последним, перекрывает прежние правила. */
+
+/* --- общее --- */
+html,body{max-width:100%}
+body{overflow-x:clip}
+button,.btn,.ib,.tile,.wd{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input::placeholder,textarea::placeholder{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dayc,.wgrid>*,.grid>*{min-width:0}
+
+/* --- Safari: скругления и стекло --- */
+/* блоки с overflow:hidden и backdrop-filter теряли скругление при анимации и росте контента */
+.hero,.ecard,.ncard,.dtile,.wg,.tod,.pframe .pcard,.progress,.abar{isolation:isolate;transform:translateZ(0)}
+.gl,.card,.badge,#nav,dialog,.wds{isolation:isolate}
+/* вложенное стекло в Safari не размывает и рисует прямоугольник: внутри стекла blur отключён */
+.gl .gl,.gl .card,.gl .badge,.gl .ib,.gl .wds,dialog .gl,dialog .card,dialog .badge,dialog .wds,#nav .gl,#nav .badge,.wg .badge,.hero .badge,.ecard .badge{-webkit-backdrop-filter:none;backdrop-filter:none}
+dialog{max-height:92vh;max-height:92dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+dialog::backdrop{-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+/* появление экрана без масштаба: scale на элементах с backdrop-filter мерцает в Safari */
+@keyframes rise{from{opacity:0;transform:translate3d(0,.9rem,0)}}
+#app.enter>*{animation-fill-mode:backwards}
+#rw.enter .wg{animation-fill-mode:backwards}
+/* поля даты и времени в Safari вылезали за границы */
+input[type=date],input[type=time],input[type=datetime-local],input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:1.2}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+input[type=search]{-webkit-appearance:none;appearance:none}
+/* текущая пара: пульсация только цветом тени, без перерисовки layout */
+.now{will-change:box-shadow}
+
+/* --- выходной день и пустые плитки --- */
+.wgrid .note{flex-direction:column;justify-content:center;text-align:center;gap:.4rem;padding:.9rem .6rem;margin-top:auto;margin-bottom:auto}
+.wgrid .note .i{width:1.4rem;height:1.4rem;opacity:.8}
+
+/* --- сенсорные экраны: телефон и планшет --- */
+@media(hover:none){
+ /* размер 16px и больше не даёт iOS приближать страницу при вводе */
+ input,select,textarea{font-size:max(1rem,16px)}
+ html[data-f=pressstart] input,html[data-f=pressstart] textarea{font-size:max(.8rem,16px)}
+ /* живой фон: без тяжёлого размытия и сдвига, иначе мерцает на iPhone */
+ #bg::before,#bg::after{animation:none;filter:blur(3rem);opacity:.42}
+ #bg::before{left:-12vmax;right:auto;top:8vh;bottom:auto}
+ #bg::after{right:-10vmax;left:auto;bottom:6vh;top:auto}
+ /* отступы страницы с учётом выреза и панелей */
+ .wrap{padding-top:calc(4.25rem + env(safe-area-inset-top,0px));padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}
+ /* плавный переход фона в цвет панелей Safari сверху и снизу */
+ body::before,body::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:20}
+ body::before{top:0;height:calc(3.6rem + env(safe-area-inset-top,0px));background:linear-gradient(to bottom,var(--b1) 8%,transparent)}
+ body::after{bottom:0;height:calc(4.5rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--b1) 6%,transparent)}
+ body.anon::before,body.anon::after{display:none}
+ /* кнопка меню над затемнением, плотнее фон */
+ #burger{z-index:25;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.28),inset 1.5px 1.5px 1px rgba(255,255,255,.4)}
+ @supports(color:color-mix(in srgb,red,blue)){#burger{background-color:color-mix(in srgb,var(--b1) 55%,var(--gl))}}
+ /* увеличенная область нажатия без изменения вида */
+ .ib,.ck2,.lg button{position:relative}
+ .ib::after,.ck2::after{content:"";position:absolute;inset:-.4rem}
+ #toast{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));z-index:60}
+ #toast{-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
+}
+@media(max-width:600px){
+ .top{gap:.5rem}
+ .top h1{font-size:1.5rem}
+ .wgrid{gap:.65rem}
+ .wgrid .dayc{padding:.8rem .65rem;border-radius:1.6rem}
+}
+@media(max-width:380px){
+ .wgrid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* карточка профиля: свечение рамки не налезает на строку с почтой и кнопки */
+.pframe{margin-bottom:1.15rem;position:relative}

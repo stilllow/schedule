@@ -1,0 +1,18 @@
+/* Жесты 7.9: меню справа на телефоне, анимация листания, подпись свайпа у заметок */
+@media(hover:none){
+ #nav{left:auto;right:.75rem;border-radius:1.5rem;transform:translateX(125%)}
+ #nav.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+ #nav .brand{flex-direction:row}
+}
+@keyframes slL{from{opacity:.35;transform:translateX(1.6rem)}}
+@keyframes slR{from{opacity:.35;transform:translateX(-1.6rem)}}
+#app.slL{animation:slL .32s cubic-bezier(.2,.8,.2,1)}
+#app.slR{animation:slR .32s cubic-bezier(.2,.8,.2,1)}
+#app .ncard{position:relative;touch-action:pan-y;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#app .ncard.swp{transition:none}
+#app .ncard[data-sw]::after{content:attr(data-swl);position:absolute;top:50%;transform:translateY(-50%);padding:.3rem .65rem;border-radius:1rem;font-size:.72rem;font-weight:700;color:var(--tx);pointer-events:none;white-space:nowrap}
+#app .ncard[data-sw=r]::after{right:calc(100% + .5rem);background:rgba(90,200,130,.28)}
+#app .ncard[data-sw=l]::after{left:calc(100% + .5rem);background:rgba(255,170,60,.28)}
+#app .ncard[data-sw=r]{box-shadow:inset 0 0 0 2px rgba(90,200,130,.75)}
+@media(prefers-reduced-motion:reduce){#app.slL,#app.slR{animation:none}}
+@media(hover:none){#nav{gap:.15rem}#nav button{padding-top:.5rem;padding-bottom:.5rem}}

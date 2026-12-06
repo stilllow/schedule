@@ -1,0 +1,76 @@
+/* «Удобно в руке» (7.8): панель вкладок внизу, крупные цели нажатия, диалоги-листы,
+   чистка остатков градиентов и подсказок. */
+
+/* --- остатки градиентов и пятен: убраны --- */
+.hero::before,.ecard::before,.ncard::before{display:none}
+.btn:not(.g):not(.d),.btn:not(.g):not(.d):hover{background-image:none;box-shadow:none;transform:none}
+.wd.on{background-image:none}
+.wxt{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--tx)}
+.wgrid2 .wg,.wgrid2 .wg[data-p]{background-image:none}
+.tod .b0{background:#0b0e1d}.tod .b1{background:#2b2230}.tod .b2{background:#1b2a4a}
+.ecard.emp{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.6rem 1.2rem;text-align:center}
+.ecard.emp>.i{width:1.6rem;height:1.6rem;color:var(--mu)}
+.ecard.emp>b{font-weight:500;line-height:1.35}
+.btn .i{width:1.1rem;height:1.1rem;flex:none}
+
+/* --- объяснительные строки не нужны: интерфейс понятен сам --- */
+.hint{display:none}
+
+/* --- удобные размеры --- */
+.btn{min-height:2.75rem}
+input,select,textarea,.dv{min-height:2.9rem}
+textarea{min-height:5rem}
+.ib{min-width:2.5rem;min-height:2.5rem}
+.l .ib{width:2.5rem;height:2.5rem}
+.wd{min-height:2.5rem}
+.dn input[type=date]{flex:1 1 0;min-width:0;padding-left:.6rem;padding-right:.6rem;font-size:.95rem}
+.dn .btn,.dn .ib{flex:none}
+
+/* --- окна: на телефоне нижний лист, кнопки действий всегда под большим пальцем --- */
+#df .acts{position:sticky;bottom:-1.25rem;z-index:2;margin:1.2rem -1.4rem -1.25rem;padding:.9rem 1.4rem calc(1rem + env(safe-area-inset-bottom,0px));background:var(--pop);border-top:1px solid var(--gb);gap:.75rem}
+#df .acts .btn{flex:1}
+@media(max-width:600px){
+ dialog#dlg,dialog{margin:auto 0 0;width:100%;max-width:none;max-height:90vh;max-height:90dvh;border-radius:1.5rem 1.5rem 0 0;border-bottom:0;animation:sheetIn .28s cubic-bezier(.2,.8,.2,1)}
+ @keyframes sheetIn{from{transform:translateY(2rem);opacity:0}}
+}
+
+/* --- нижняя панель вкладок (телефон и планшет без мыши) --- */
+#tabs{display:none}
+@media(hover:none){
+ body.tabs #tabs{display:grid;grid-template-columns:1fr 1fr 1.05fr 1fr 1fr;align-items:center;gap:.2rem;position:fixed;left:.75rem;right:.75rem;bottom:calc(.6rem + env(safe-area-inset-bottom,0px));z-index:30;padding:.35rem;border-radius:1.5rem;background:var(--pop);border:1px solid var(--gb);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+ #tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.4rem;padding:.35rem .2rem;border:0;border-radius:1.1rem;background:transparent;color:var(--mu);font:inherit;box-shadow:none;transition:background-color .2s,color .2s}
+ #tabs button .i{width:1.4rem;height:1.4rem}
+ #tabs button span{font-size:.64rem;letter-spacing:.04em;font-weight:500;line-height:1}
+ #tabs button.on{background:var(--tx);color:var(--b1)}
+ #tabs button:active{transform:scale(.96)}
+ /* меню-бургер заменено вкладками */
+ body.tabs #burger{display:none}
+ body.tabs .wrap{padding-top:calc(1rem + env(safe-area-inset-top,0px));padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))}
+ body.tabs #app>.top:first-child{padding-left:0;min-height:0}
+ body.tabs #app>:first-child:not(.top){margin-top:0}
+ body.tabs #qfab{display:none!important}
+ #tabs .tabadd{min-height:3rem;width:3.2rem;justify-self:center;border-radius:1rem;background:var(--ac);color:var(--on)}
+ #tabs .tabadd .i{width:1.5rem;height:1.5rem}
+ body.tabs #toast{bottom:calc(6.4rem + env(safe-area-inset-bottom,0px))}
+ .top h1,html[data-f=gallery] .top h1{font-size:clamp(1.6rem,7.5vw,2.2rem);line-height:1.1}
+}
+@media print{#tabs{display:none!important}}
+
+.ecard .btn .i,.ecard.emp .btn .i{width:1.1rem!important;height:1.1rem!important}
+
+/* --- неделя на телефоне: один столбец, пары читаются целиком, кнопки не переносятся --- */
+@media(max-width:560px){
+ .wgrid{grid-template-columns:minmax(0,1fr)!important;gap:.8rem}
+ .wgrid .dayc{min-height:0!important;padding:1rem 1.05rem}
+ .wgrid .dayc>h2{margin-bottom:.7rem}
+ .wgrid .dayc .l{margin-bottom:.55rem}
+ .wgrid .dayc .none{margin:.1rem 0 .6rem}
+ .wgrid .dayc .addrow{padding:.7rem}
+ .wgrid .dayc .l .ib{width:2.5rem;height:2.5rem}
+}
+
+/* меню «Ещё» не уходит под панель вкладок; подсказка про клавиши на касании не нужна */
+@media(hover:none){
+ body.tabs #nav{max-height:calc(100vh - 6.8rem - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 6.8rem - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+ .srbtn kbd{display:none}
+}
